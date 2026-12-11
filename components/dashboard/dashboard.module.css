@@ -1,0 +1,221 @@
+.month {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 0.35rem;
+  align-items: center;
+  width: 100%;
+}
+.month a, .month button {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.month input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.82rem;
+}
+
+.rounds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+  justify-items: center;
+}
+.roundLink {
+  width: min(100%, 12.75rem);
+  text-decoration: none;
+  color: inherit;
+}
+.round {
+  --round-ring: var(--line);
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: center;
+  padding: 1.65rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.round::after {
+  content: "";
+  position: absolute;
+  inset: 0.48rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--round-ring);
+  pointer-events: none;
+}
+.round strong {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 560;
+  font-size: clamp(0.95rem, 2.5vw, 1.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.roundLink:hover .round {
+  border-color: var(--round-ring);
+  transform: translateY(-2px);
+}
+.debtRound { --round-ring: color-mix(in srgb, var(--debt) 72%, var(--line)); }
+.debtRound strong { color: var(--debt); }
+.neutralRound { --round-ring: color-mix(in srgb, var(--accent) 70%, var(--line)); }
+.roundLabel {
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.round .hint {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  box-shadow: var(--shadow);
+}
+.strip:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.stripText { display: grid; gap: 0.05rem; }
+.strip strong {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.miniStat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.5rem 0.7rem;
+  box-shadow: var(--shadow);
+}
+.miniStat:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.miniStat strong {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(0.85rem, 3.2vw, 1.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.taken { color: var(--debt); }
+.paid { color: var(--pay); }
+
+.card {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-height: 11.5rem;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.orb {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.debt { background: var(--debt-soft); color: var(--debt); }
+.pay { background: var(--pay-soft); color: var(--pay); }
+.neutral { background: var(--neutral-soft); color: var(--ink); }
+.label { color: var(--muted); font-size: 0.92rem; }
+.figure {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.figure.debt { color: var(--debt); }
+.figure.pay { color: var(--pay); }
+.hint { color: var(--muted); font-size: 0.82rem; }
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.mini {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.65rem 0.35rem 0.15rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.mini h2 {
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+  padding: 0 0.4rem;
+}
+.miniChart { width: 100%; height: 128px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 1rem 1rem 0.4rem;
+  box-shadow: var(--shadow);
+  min-height: 22rem;
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+.chart { width: 100%; height: 280px; }

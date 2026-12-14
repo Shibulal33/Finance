@@ -5,18 +5,21 @@
 }
 
 .dock {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.55rem 1rem calc(0.55rem + env(safe-area-inset-bottom));
   background: transparent;
   z-index: 30;
+  pointer-events: none;
 }
 
 .menuButton {
   position: relative;
   z-index: 45;
+  pointer-events: auto;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -39,7 +42,7 @@
   position: fixed;
   z-index: 40;
   right: 1rem;
-  bottom: 4.6rem;
+  bottom: calc(5.2rem + env(safe-area-inset-bottom));
   width: min(18rem, calc(100vw - 2rem));
   display: flex;
   flex-direction: column;
@@ -78,7 +81,7 @@
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  padding: 1rem clamp(1rem, 3vw, 2.4rem) 1.25rem;
+  padding: 1rem clamp(1rem, 3vw, 2.4rem) 5.5rem;
 }
 
 .fab {
@@ -94,5 +97,6 @@
   box-shadow: var(--shadow);
   cursor: pointer;
   z-index: 30;
+  pointer-events: auto;
 }
 .fab:hover { transform: translateY(-1px); }

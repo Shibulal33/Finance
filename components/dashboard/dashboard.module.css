@@ -4,6 +4,8 @@
   gap: 0.35rem;
   align-items: center;
   width: 100%;
+  container-type: inline-size;
+  container-name: monthnav;
 }
 .month a {
   text-decoration: none;
@@ -21,16 +23,46 @@
   width: 2.2rem;
   height: 2.2rem;
   padding: 0;
+  position: relative;
+  z-index: 1;
 }
 .monthStep svg { width: 1.05rem; height: 1.05rem; }
+.monthField {
+  position: relative;
+  min-width: 0;
+}
+.monthText { display: none; }
 .month input {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   background: var(--surface);
   border-radius: 999px;
   padding: 0.4rem 0.5rem;
   font-size: 0.82rem;
+}
+@container monthnav (max-width: 380px) {
+  .monthText {
+    display: block;
+    text-align: center;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 0.45rem 0.35rem;
+    white-space: nowrap;
+  }
+  .month input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
 }
 
 .rounds {

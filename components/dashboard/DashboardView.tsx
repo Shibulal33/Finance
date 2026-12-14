@@ -8,7 +8,9 @@ import styles from "./dashboard.module.css";
 export function DashboardView({ data }: { data: DashboardData }) {
   return (
     <div className="page">
-      <section className={styles.rounds} aria-label="Outstanding debt">
+      <section className={styles.block} aria-label="Overall">
+        <h2 className={styles.sectionTitle}>Overall</h2>
+        <section className={styles.rounds} aria-label="Outstanding debt">
         <Link className={styles.roundLink} href="/debts" aria-label="Total debt, all outstanding balances">
           <span className={`${styles.round} ${styles.debtRound}`}>
             <span className={styles.roundLabel}>Total debt</span>
@@ -23,6 +25,7 @@ export function DashboardView({ data }: { data: DashboardData }) {
             <span className={styles.hint}>EMI and other</span>
           </span>
         </Link>
+        </section>
       </section>
 
       <MonthNav month={data.month} previousMonth={data.previousMonth} nextMonth={data.nextMonth} />
@@ -39,7 +42,20 @@ export function DashboardView({ data }: { data: DashboardData }) {
         <strong>{formatInr(data.monthlyExpense)}</strong>
       </Link>
 
-      <section className={styles.charts} aria-label="Debt history">
+      <section className={styles.pair} aria-label="Selected month">
+        <Link className={styles.miniStat} href={`/transactions?type=TAKEN&month=${data.month}`} aria-label={`Money taken during ${data.monthLabel}`}>
+          <span className={styles.roundLabel}>Taken</span>
+          <strong className={styles.taken}>{formatInr(data.moneyTaken)}</strong>
+        </Link>
+        <Link className={styles.miniStat} href={`/transactions?type=DEBT_PAID&month=${data.month}`} aria-label={`Debt paid during ${data.monthLabel}. These are not expenses.`}>
+          <span className={styles.roundLabel}>Debt paid</span>
+          <strong className={styles.paid}>{formatInr(data.debtPaid)}</strong>
+        </Link>
+      </section>
+
+      <section className={styles.block} aria-label="Overall history">
+        <h2 className={styles.sectionTitle}>Overall history</h2>
+        <section className={styles.charts} aria-label="Debt history">
         {data.hasBalanceHistory ? (
           <>
             <HistoryChart title="Total debt" data={data.history} dataKey="totalDebt" tone="debt" />
@@ -51,17 +67,7 @@ export function DashboardView({ data }: { data: DashboardData }) {
             <p className="muted">Add a debt, borrowed amount, or credit card purchase to see how the balance changes.</p>
           </div>
         )}
-      </section>
-
-      <section className={styles.pair} aria-label="Selected month">
-        <Link className={styles.miniStat} href={`/transactions?type=TAKEN&month=${data.month}`} aria-label={`Money taken during ${data.monthLabel}`}>
-          <span className={styles.roundLabel}>Taken</span>
-          <strong className={styles.taken}>{formatInr(data.moneyTaken)}</strong>
-        </Link>
-        <Link className={styles.miniStat} href={`/transactions?type=DEBT_PAID&month=${data.month}`} aria-label={`Debt paid during ${data.monthLabel}. These are not expenses.`}>
-          <span className={styles.roundLabel}>Debt paid</span>
-          <strong className={styles.paid}>{formatInr(data.debtPaid)}</strong>
-        </Link>
+        </section>
       </section>
     </div>
   );

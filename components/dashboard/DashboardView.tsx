@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HistoryChart } from "@/components/charts/HistoryChart";
 import { formatInr } from "@/lib/money";
 import type { DashboardData } from "@/types";
+import { MonthNav } from "./MonthNav";
 import styles from "./dashboard.module.css";
 
 export function DashboardView({ data }: { data: DashboardData }) {
@@ -24,12 +25,7 @@ export function DashboardView({ data }: { data: DashboardData }) {
         </Link>
       </section>
 
-      <form className={styles.month} action="/dashboard">
-        <Link href={`/dashboard?month=${data.previousMonth}`} aria-label="Previous month">Previous</Link>
-        <input type="month" name="month" defaultValue={data.month} aria-label="Selected month" />
-        <button type="submit">Show</button>
-        <Link href={`/dashboard?month=${data.nextMonth}`} aria-label="Next month">Next</Link>
-      </form>
+      <MonthNav month={data.month} previousMonth={data.previousMonth} nextMonth={data.nextMonth} />
 
       <Link
         className={styles.strip}

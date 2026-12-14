@@ -1,11 +1,11 @@
 .month {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.35rem;
   align-items: center;
   width: 100%;
 }
-.month a, .month button {
+.month a {
   text-decoration: none;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -15,6 +15,14 @@
   cursor: pointer;
   white-space: nowrap;
 }
+.monthStep {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+}
+.monthStep svg { width: 1.05rem; height: 1.05rem; }
 .month input {
   width: 100%;
   min-width: 0;
